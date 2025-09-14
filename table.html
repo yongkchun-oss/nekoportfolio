@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Tables Tutorial</title>
+</head>
+<body>
+    <h1>HTML Tables Tutorial</h1>
+
+    <h2>1. Basic Table Structure</h2>
+    <p>A table uses &lt;table&gt;, &lt;tr&gt; (table row), and &lt;td&gt; (table data) tags:</p>
+    <table>
+        <tr>
+            <td>Cell 1</td>
+            <td>Cell 2</td>
+            <td>Cell 3</td>
+        </tr>
+        <tr>
+            <td>Cell 4</td>
+            <td>Cell 5</td>
+            <td>Cell 6</td>
+        </tr>
+        
+        <tr> </tr>
+        <tr><td>Cell4</td><td>Cell5</td><td>Cell6</td><td>Cell7</td></tr>
+    </table>
+
+    <h2>2. Table with Headers</h2>
+    <p>Use &lt;th&gt; (table header) for column headers:</p>
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>City</th>
+        </tr>
+        <tr>
+            <td>John</td>
+            <td>25</td>
+            <td>New York</td>
+        </tr>
+        <tr>
+            <td>Jane</td>
+            <td>30</td>
+            <td>London</td>
+        </tr>
+    </table>
+
+    <h2>3. Table with Border (using border attribute)</h2>
+    <p>Add border="1" to see table structure clearly:</p>
+    <table border="1">
+        <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Stock</th>
+        </tr>
+        <tr>
+            <td>Laptop</td>
+            <td>$999</td>
+            <td>15</td>
+        </tr>
+        <tr>
+            <td>Phone</td>
+            <td>$599</td>
+            <td>25</td>
+        </tr>
+        <tr>
+            <td>Tablet</td>
+            <td>$399</td>
+            <td>8</td>
+        </tr>
+    </table>
+
+    <h2>4. Table Structure with thead, tbody, tfoot</h2>
+    <p>Organize table sections for better structure:</p>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Apples</td>
+                <td>5</td>
+                <td>$2</td>
+                <td>$10</td>
+            </tr>
+            <tr>
+                <td>Bananas</td>
+                <td>3</td>
+                <td>$1</td>
+                <td>$3</td>
+            </tr>
+            <tr>
+                <td>Oranges</td>
+                <td>4</td>
+                <td>$3</td>
+                <td>$12</td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="3">Grand Total</td>
+                <td>$25</td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <h2>5. Colspan - Spanning Multiple Columns</h2>
+    <p>Use colspan to make a cell span multiple columns:</p>
+    <table border="1">
+        <tr>
+            <th colspan="3">Sales Report</th>
+        </tr>
+        <tr>
+            <th>Month</th>
+            <th>Sales</th>
+            <th>Profit</th>
+        </tr>
+        <tr>
+            <td>January</td>
+            <td>$1000</td>
+            <td>$200</td>
+        </tr>
+        <tr>
+            <td>February</td>
+            <td>$1200</td>
+            <td>$300</td>
+        </tr>
+        <tr>
+            <td colspan="2">Total Sales</td>
+            <td>$2200</td>
+        </tr>
+    </table>
+
+    <h2>6. Rowspan - Spanning Multiple Rows</h2>
+    <p>Use rowspan to make a cell span multiple rows:</p>
+    <table border="1">
+        <tr>
+            <th>Department</th>
+            <th>Employee</th>
+            <th>Position</th>
+        </tr>
+        <tr>
+            <td rowspan="2">IT</td>
+            <td>Alice</td>
+            <td>Developer</td>
+        </tr>
+        <tr>
+            <td>Bob</td>
+            <td>Designer</td>
+        </tr>
+        <tr>
+            <td rowspan="2">Marketing</td>
+            <td>Charlie</td>
+            <td>Manager</td>
+        </tr>
+        <tr>
+            <td>Diana</td>
+            <td>Analyst</td>
+        </tr>
+    </table>
+
+    <h2>7. Complex Table with Both Colspan and Rowspan</h2>
+    <table border="1">
+        <tr>
+            <th colspan="4">Company Performance</th>
+        </tr>
+        <tr>
+            <th rowspan="2">Quarter</th>
+            <th colspan="2">Sales</th>
+            <th rowspan="2">Profit</th>
+        </tr>
+        <tr>
+            <th>Domestic</th>
+            <th>International</th>
+        </tr>
+        <tr>
+            <td>Q1</td>
+            <td>$50k</td>
+            <td>$30k</td>
+            <td>$15k</td>
+        </tr>
+        <tr>
+            <td>Q2</td>
+            <td>$60k</td>
+            <td>$40k</td>
+            <td>$20k</td>
+        </tr>
+        <tr>
+            <td colspan="3">Total Sales</td>
+            <td>$180k</td>
+        </tr>
+    </table>
+
+    <h2>8. Table Caption</h2>
+    <p>Use &lt;caption&gt; to add a title to your table:</p>
+    <table border="1">
+        <caption>Student Grades</caption>
+        <tr>
+            <th>Student</th>
+            <th>Math</th>
+            <th>Science</th>
+            <th>English</th>
+        </tr>
+        <tr>
+            <td>Alice</td>
+            <td>95</td>
+            <td>88</td>
+            <td>92</td>
+        </tr>
+        <tr>
+            <td>Bob</td>
+            <td>87</td>
+            <td>94</td>
+            <td>89</td>
+        </tr>
+    </table>
+
+    <h2>9. Column Groups with colgroup</h2>
+    <p>Use &lt;colgroup&gt; and &lt;col&gt; to apply attributes to entire columns:</p>
+    <table border="1">
+        <colgroup>
+            <col>
+            <col span="2">
+            <col>
+        </colgroup>
+        <tr>
+            <th>Name</th>
+            <th>Q1</th>
+            <th>Q2</th>
+            <th>Total</th>
+        </tr>
+        <tr>
+            <td>John</td>
+            <td>85</td>
+            <td>90</td>
+            <td>175</td>
+        </tr>
+        <tr>
+            <td>Jane</td>
+            <td>92</td>
+            <td>88</td>
+            <td>180</td>
+        </tr>
+    </table>
+
+    <h2>10. Nested Tables</h2>
+    <p>Tables can contain other tables (though this is rarely recommended):</p>
+    <table border="1">
+        <tr>
+            <th>Main Category</th>
+            <th>Details</th>
+        </tr>
+        <tr>
+            <td>Fruits</td>
+            <td>
+                <table border="1">
+                    <tr>
+                        <th>Type</th>
+                        <th>Color</th>
+                    </tr>
+                    <tr>
+                        <td>Apple</td>
+                        <td>Red</td>
+                    </tr>
+                    <tr>
+                        <td>Banana</td>
+                        <td>Yellow</td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td>Vegetables</td>
+            <td>
+                <table border="1">
+                    <tr>
+                        <th>Type</th>
+                        <th>Color</th>
+                    </tr>
+                    <tr>
+                        <td>Carrot</td>
+                        <td>Orange</td>
+                    </tr>
+                    <tr>
+                        <td>Broccoli</td>
+                        <td>Green</td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+
+    <h2>11. Table with Mixed Content</h2>
+    <p>Table cells can contain various HTML elements:</p>
+    <table border="1">
+        <tr>
+            <th>Element</th>
+            <th>Example</th>
+            <th>Description</th>
+        </tr>
+        <tr>
+            <td>Link</td>
+            <td><a href="#">Click here</a></td>
+            <td>Hyperlink in table cell</td>
+        </tr>
+        <tr>
+            <td>Image</td>
+            <td>=�</td>
+            <td>Image or emoji in cell</td>
+        </tr>
+        <tr>
+            <td>List</td>
+            <td>
+                <ul>
+                    <li>Item 1</li>
+                    <li>Item 2</li>
+                </ul>
+            </td>
+            <td>List inside table cell</td>
+        </tr>
+        <tr>
+            <td>Form Element</td>
+            <td><input type="text" value="Input field"></td>
+            <td>Form input in cell</td>
+        </tr>
+    </table>
+
+    <h2>Key Points to Remember:</h2>
+    <ul>
+        <li>&lt;table&gt; = Container for the entire table</li>
+        <li>&lt;tr&gt; = Table Row</li>
+        <li>&lt;td&gt; = Table Data (regular cell)</li>
+        <li>&lt;th&gt; = Table Header (header cell)</li>
+        <li>&lt;thead&gt; = Table header section</li>
+        <li>&lt;tbody&gt; = Table body section</li>
+        <li>&lt;tfoot&gt; = Table footer section</li>
+        <li>&lt;caption&gt; = Table title/description</li>
+        <li>&lt;colgroup&gt; = Groups columns for styling</li>
+        <li>&lt;col&gt; = Represents a column</li>
+        <li>colspan = Spans multiple columns</li>
+        <li>rowspan = Spans multiple rows</li>
+        <li>border = Adds border (HTML attribute)</li>
+        <li>Tables should be used for tabular data, not layout</li>
+        <li>Always include proper headers for accessibility</li>
+    </ul>
+</body>
+</html>

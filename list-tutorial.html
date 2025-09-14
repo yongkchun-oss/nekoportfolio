@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Lists Tutorial</title>
+</head>
+<body>
+    <h1>HTML Lists Tutorial</h1>
+
+    <h2>1. Unordered Lists (ul)</h2>
+    <p>Use &lt;ul&gt; for lists where order doesn't matter. Items use bullet points by default.</p>
+    <ul>
+        <li>Apples</li>
+        <li>Bananas</li>
+        <li>Oranges</li>
+        <li>Durian</li>
+    </ul>
+
+    <h2>2. Ordered Lists (ol)</h2>
+    <p>Use &lt;ol&gt; for lists where order matters. Items are numbered automatically.</p>
+    <ol>
+        <li>First step</li>
+        <li>Second step</li>
+        <li>Third step</li>
+        <li>item</li>
+    </ol>
+
+    <h2>3. Description Lists (dl)</h2>
+    <p>Use &lt;dl&gt; for term-definition pairs.</p>
+    <dl>
+        <dt>NK</dt>
+        <dd>Nekoyong</dd>
+    </dl>
+
+    <h2>4. Nested Lists</h2>
+    <p>Lists can contain other lists.</p>
+    <ul>
+        <li>Fruits
+            <ul>
+                <li>Apples</li>
+                <li>Bananas</li>
+                <li>
+                    <ol>apple colours
+
+                        <li>Red Apple</li>
+                        <li>Green Apple</li>
+                        <li>Yellow Apple</li>
+                    </ol>
+                </li>
+            </ul>
+        </li>
+        <li>Vegetables
+            <ul>
+                <li>Carrots</li>
+                <li>Broccoli</li>
+            </ul>
+        </li>
+    </ul>
+
+    <h2>5. Ordered List with Different Types</h2>
+    <p>Change numbering style with the 'type' attribute:</p>
+    
+    <h3>Numbers (default)</h3>
+    <ol>
+        <li>Item one</li>
+        <li>Item two</li>
+        <li>Item three</li>
+    </ol>
+
+    <h3>Letters (type="A")</h3>
+    <ol type="A">
+        <li>Item one</li>
+        <li>Item two</li>
+        <li>Item three</li>
+    </ol>
+
+    <h3>Lowercase letters (type="a")</h3>
+    <ol type="a">
+        <li>Item one</li>
+        <li>Item two</li>
+        <li>Item three</li>
+    </ol>
+
+    <h3>Roman numerals (type="I")</h3>
+    <ol type="I">
+        <li>Item one</li>
+        <li>Item two</li>
+        <li>Item three</li>
+    </ol>
+
+    <h3>Lowercase Roman (type="i")</h3>
+    <ol type="i">
+        <li>Item one</li>
+        <li>Item two</li>
+        <li>Item three</li>
+    </ol>
+
+    <h2>6. Starting from Different Numbers</h2>
+    <p>Use 'start' attribute to begin counting from a specific number:</p>
+    <ol start="5">
+        <li>Fifth item</li>
+        <li>Sixth item</li>
+        <li>Seventh item</li>
+    </ol>
+
+    <h2>7. Reversed Ordered Lists</h2>
+    <p>Use 'reversed' attribute to count backwards:</p>
+    <ol reversed>
+        <li>Third item</li>
+        <li>Second item</li>
+        <li>First item</li>
+    </ol>
+
+    <h2>8. Mixed Content in Lists</h2>
+    <p>List items can contain other HTML elements:</p>
+    <ul>
+        <li><strong>Bold text</strong> in a list item</li>
+        <li><em>Italic text</em> in a list item</li>
+        <li><a href="#">Link</a> in a list item</li>
+        <li>
+            <p>Paragraph in a list item</p>
+            <p>Another paragraph in the same item</p>
+        </li>
+    </ul>
+
+    <h2>9. Complex Nested Structure</h2>
+    <p>Mixing different list types:</p>
+    <ol>
+        <li>Programming Languages
+            <ul>
+                <li>Frontend
+                    <ul>
+                        <li>JavaScript</li>
+                        <li>TypeScript</li>
+                    </ul>
+                </li>
+                <li>Backend
+                    <ul>
+                        <li>Python</li>
+                        <li>Java</li>
+                    </ul>
+                </li>
+            </ul>
+        </li>
+        <li>Web Technologies
+            <dl>
+                <dt>HTML</dt>
+                <dd>Structure</dd>
+                <dt>CSS</dt>
+                <dd>Styling</dd>
+            </dl>
+        </li>
+    </ol>
+
+    <h2>Key Points to Remember:</h2>
+    <ul>
+        <li>&lt;ul&gt; = Unordered List (bullets)</li>
+        <li>&lt;ol&gt; = Ordered List (numbers/letters)</li>
+        <li>&lt;dl&gt; = Description List (terms and definitions)</li>
+        <li>&lt;li&gt; = List Item (goes inside ul or ol)</li>
+        <li>&lt;dt&gt; = Definition Term (goes inside dl)</li>
+        <li>&lt;dd&gt; = Definition Description (goes inside dl)</li>
+        <li>Always close your tags properly</li>
+        <li>List items can contain any HTML content</li>
+    </ul>
+</body>
+</html>

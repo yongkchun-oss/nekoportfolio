@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Air Conditioner Technician Application</title>
+</head>
+<body>
+    <h1>Car Air Conditioner Technician Job Application</h1>
+
+    <form id="applicationForm">
+        <fieldset>
+            <legend>Personal Information</legend>
+            
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required><br><br>
+            
+            <label for="age">Age:</label>
+            <input type="number" id="age" name="age" min="18" max="65" required><br><br>
+            
+            <label for="workyears">Work Experience Years:</label>
+            <input type="number" id="workyears" name="workyears" min="0" max="50" required><br><br>
+            
+            <label for="salary">Expected Salary:</label>
+            <input type="number" id="salary" name="salary" min="0" step="100" required><br><br>
+            
+            <label for="location">House Location:</label>
+            <input type="text" id="location" name="location" required><br><br>
+            
+            <input type="submit" value="Submit Application">
+        </fieldset>
+    </form>
+
+    <h2>Application Summary</h2>
+    <table border="1" id="applicationTable" style="display:none;">
+        <caption>Car Air Conditioner Technician Application</caption>
+        <thead>
+            <tr>
+                <th>No.</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Work Years</th>
+                <th>Expected Salary</th>
+                <th>Location</th>
+                <th>Status</th>
+                <th>Submit Time</th>
+            </tr>
+        </thead>
+        <tbody id="applicationTableBody">
+            <!-- Applications will be added here -->
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="8">Total Applications: <span id="totalApplicants">0</span></td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <script>
+        let applicationCount = 0;
+        
+        document.getElementById('applicationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const name = document.getElementById('name').value;
+            const age = document.getElementById('age').value;
+            const workyears = document.getElementById('workyears').value;
+            const salary = document.getElementById('salary').value;
+            const location = document.getElementById('location').value;
+            
+            // Increment application count
+            applicationCount++;
+            
+            // Get current time
+            const now = new Date();
+            const timeString = now.toLocaleString('en-US', {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            
+            // Create new row
+            const tableBody = document.getElementById('applicationTableBody');
+            const newRow = tableBody.insertRow();
+            
+            // Add cells to the new row
+            newRow.innerHTML = `
+                <td>${applicationCount}</td>
+                <td>${name}</td>
+                <td>${age} years old</td>
+                <td>${workyears} years</td>
+                <td>RM ${salary}</td>
+                <td>${location}</td>
+                <td>Submitted</td>
+                <td>${timeString}</td>
+            `;
+            
+            // Update total count
+            document.getElementById('totalApplicants').textContent = applicationCount;
+            
+            // Show table if it's the first application
+            if (applicationCount === 1) {
+                document.getElementById('applicationTable').style.display = 'table';
+            }
+            
+            // Reset form
+            document.getElementById('applicationForm').reset();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "name": "ai-tool-app-backend",
+  "version": "1.0.0",
+  "description": "Backend for AI Tool Application targeting small businesses, students, and content creators.",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "nodemon src/app.js"
+  },
+  "dependencies": {
+    "express": "^4.17.1",
+    "axios": "^0.21.1",
+    "dotenv": "^8.2.0"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.7"
+  },
+  "keywords": [
+    "AI",
+    "content generation",
+    "small business",
+    "students",
+    "content creators"
+  ],
+  "author": "Your Name",
+  "license": "MIT"
+}

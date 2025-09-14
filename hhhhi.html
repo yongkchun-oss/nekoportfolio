@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SalesGenius Academy - Master the Art of Closing Deals</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            padding: 20px 0;
+            margin-bottom: 40px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2.2em;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .tagline {
+            font-size: 1.1em;
+            color: #7f8c8d;
+            font-weight: 500;
+        }
+
+        .hero-section {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 60px;
+            margin-bottom: 50px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero-title {
+            font-size: 3.2em;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3em;
+            color: #34495e;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        .features-section {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 50px;
+            margin: 40px 0;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-title {
+            font-size: 2.5em;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 40px;
+            background: linear-gradient(135deg, #667eea, #f093fb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+            transform-origin: left;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        .feature-title {
+            font-size: 1.5em;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        .feature-description {
+            color: #7f8c8d;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+
+        .curriculum-section {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 50px;
+            margin: 40px 0;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.1);
+        }
+
+        .curriculum-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .curriculum-item {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(240, 147, 251, 0.1));
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .curriculum-item h3 {
+            color: #2c3e50;
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .curriculum-item p {
+            color: #7f8c8d;
+            line-height: 1.5;
+        }
+
+        .pricing-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 50px;
+            margin: 50px 0;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin: 40px 0;
+        }
+
+        .pricing-card {
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid transparent;
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-card.featured {
+            border-color: #667eea;
+            transform: scale(1.05);
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .pricing-title {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .pricing-price {
+            font-size: 3em;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .pricing-period {
+            color: #7f8c8d;
+            font-size: 1.1em;
+            margin-bottom: 30px;
+        }
+
+        .pricing-features {
+            list-style: none;
+            padding: 0;
+            margin: 30px 0;
+        }
+
+        .pricing-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            color: #2c3e50;
+        }
+
+        .pricing-features li:before {
+            content: "";
+            color: #27ae60;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .register-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 50px;
+            margin: 50px 0;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 1.1em;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+            color: white;
+            padding: 18px 50px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 40px auto 0;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .student-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 40px 0;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            border-radius: 15px;
+            overflow: hidden;
+            background: white;
+            display: none;
+        }
+
+        .student-table th {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px 15px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .student-table td {
+            padding: 18px 15px;
+            text-align: center;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 14px;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+
+        .student-table tbody tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .student-table tbody tr:hover {
+            background: rgba(102, 126, 234, 0.1);
+            transform: scale(1.02);
+        }
+
+        .student-table tfoot td {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            color: white;
+            font-weight: 600;
+            padding: 20px 15px;
+            font-size: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        footer {
+            background: rgba(44, 62, 80, 0.95);
+            backdrop-filter: blur(20px);
+            color: white;
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 60px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5em;
+            }
+            
+            .hero-section,
+            .features-section,
+            .pricing-section,
+            .register-section {
+                padding: 30px;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo"><� SalesGenius Academy</div>
+                <div class="tagline">Master " Convert " Close</div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <section class="hero-section">
+            <h1 class="hero-title">Master the Art of Sales Conversation</h1>
+            <p class="hero-subtitle">Transform your communication skills and close deals like a pro with our proven methods!</p>
+        </section>
+
+        <section class="features-section">
+            <h2 class="section-title">Why Choose SalesGenius Academy?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">=�</div>
+                    <h3 class="feature-title">Advanced Communication</h3>
+                    <p class="feature-description">Learn psychology-based conversation techniques that build trust and rapport with any client.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">=�</div>
+                    <h3 class="feature-title">Deal Closing Mastery</h3>
+                    <p class="feature-description">Master the art of closing deals with proven strategies used by top sales professionals.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">=�</div>
+                    <h3 class="feature-title">Sales Psychology</h3>
+                    <p class="feature-description">Understand customer behavior and decision-making processes to maximize your success rate.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><�</div>
+                    <h3 class="feature-title">Role-Playing Practice</h3>
+                    <p class="feature-description">Practice real-world scenarios with experienced mentors to perfect your approach.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">=�</div>
+                    <h3 class="feature-title">Comprehensive Materials</h3>
+                    <p class="feature-description">Access exclusive textbooks, video courses, and interactive learning modules.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><�</div>
+                    <h3 class="feature-title">Proven Results</h3>
+                    <p class="feature-description">Join thousands of successful graduates who increased their sales by 300% or more.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="curriculum-section">
+            <h2 class="section-title">Course Curriculum</h2>
+            <div class="curriculum-list">
+                <div class="curriculum-item">
+                    <h3>Module 1: Foundation of Sales Communication</h3>
+                    <p>Learn the basics of effective communication, active listening, and building initial rapport with prospects.</p>
+                </div>
+                <div class="curriculum-item">
+                    <h3>Module 2: Psychology of Persuasion</h3>
+                    <p>Understand the 6 principles of influence and how to ethically apply them in sales conversations.</p>
+                </div>
+                <div class="curriculum-item">
+                    <h3>Module 3: Objection Handling Techniques</h3>
+                    <p>Master the art of addressing concerns and turning objections into opportunities.</p>
+                </div>
+                <div class="curriculum-item">
+                    <h3>Module 4: Advanced Closing Strategies</h3>
+                    <p>Learn 15+ proven closing techniques and when to use each one for maximum effectiveness.</p>
+                </div>
+                <div class="curriculum-item">
+                    <h3>Module 5: Body Language & Tone Mastery</h3>
+                    <p>Master non-verbal communication and voice modulation to increase your persuasive power.</p>
+                </div>
+                <div class="curriculum-item">
+                    <h3>Module 6: Digital Age Sales Techniques</h3>
+                    <p>Adapt traditional sales methods for phone calls, video meetings, and social selling.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="pricing-section">
+            <h2 class="section-title">Choose Your Success Path</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3 class="pricing-title">Intensive Course</h3>
+                    <div class="pricing-price">$8,999</div>
+                    <div class="pricing-period">One Month Program</div>
+                    <ul class="pricing-features">
+                        <li>Complete video course library</li>
+                        <li>Interactive learning modules</li>
+                        <li>Weekly group coaching sessions</li>
+                        <li>Sales psychology textbook</li>
+                        <li>Email support</li>
+                        <li>Digital certificate</li>
+                        <li>30-day money back guarantee</li>
+                    </ul>
+                </div>
+                <div class="pricing-card featured">
+                    <h3 class="pricing-title">Face-to-Face Mentorship</h3>
+                    <div class="pricing-price">$18,999</div>
+                    <div class="pricing-period">One Year Full Support</div>
+                    <ul class="pricing-features">
+                        <li>Everything in Intensive Course</li>
+                        <li>Personal 1-on-1 mentorship</li>
+                        <li>Weekly face-to-face meetings</li>
+                        <li>Real client practice sessions</li>
+                        <li>Customized action plans</li>
+                        <li>24/7 phone/WhatsApp support</li>
+                        <li>Lifetime access to materials</li>
+                        <li>Guaranteed 200% ROI or refund</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="register-section">
+            <h2 class="section-title">Start Your Sales Transformation Today</h2>
+            <form id="registrationForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="address">Address *</label>
+                        <textarea id="address" name="address" rows="3" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="age">Age *</label>
+                        <input type="number" id="age" name="age" min="18" max="100" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="experience">Current Sales Experience</label>
+                        <textarea id="experience" name="experience" rows="3" placeholder="Tell us about your current role and sales experience..."></textarea>
+                    </div>
+                </div>
+                
+                <button type="submit" class="submit-btn">Register Now</button>
+            </form>
+
+            <table class="student-table" id="studentTable">
+                <caption style="font-size: 1.5em; font-weight: 700; color: #2c3e50; margin-bottom: 20px;">
+                    SalesGenius Academy - Student Registrations
+                </caption>
+                <thead>
+                    <tr>
+                        <th>Student #</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Age</th>
+                        <th>Phone</th>
+                        <th>Address</th>
+                        <th>Registration Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="studentTableBody">
+                    <!-- Student registrations will be added here -->
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="7">Total Enrolled Students:</td>
+                        <td><span id="totalStudents">0</span></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p><strong>SalesGenius Academy</strong></p>
+            <p>=� Contact: info@salesgenius.com | =� 1-800-SALESWIN</p>
+            <p><� Certified Training Provider | P 5-Star Reviews | <� Award Winning</p>
+        </div>
+    </footer>
+
+    <script>
+        let studentCount = 0;
+
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const address = document.getElementById('address').value;
+            const age = document.getElementById('age').value;
+            const phone = document.getElementById('phone').value;
+            const experience = document.getElementById('experience').value;
+            
+            // Increment student count
+            studentCount++;
+            
+            // Get current date
+            const now = new Date();
+            const dateString = now.toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit'
+            });
+            
+            // Create new row
+            const tableBody = document.getElementById('studentTableBody');
+            const newRow = tableBody.insertRow();
+            
+            // Add cells to the new row
+            newRow.innerHTML = `
+                <td>#${studentCount.toString().padStart(3, '0')}</td>
+                <td>${name}</td>
+                <td>${email}</td>
+                <td>${age} years</td>
+                <td>${phone}</td>
+                <td>${address}</td>
+                <td>${dateString}</td>
+                <td><span style="background: #27ae60; color: white; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600;">Enrolled</span></td>
+            `;
+            
+            // Update total count
+            document.getElementById('totalStudents').textContent = studentCount;
+            
+            // Show table if it's the first registration
+            if (studentCount === 1) {
+                document.getElementById('studentTable').style.display = 'table';
+            }
+            
+            // Reset form
+            document.getElementById('registrationForm').reset();
+            
+            // Show success message
+            alert('<� Registration successful! Welcome to SalesGenius Academy. You will receive a confirmation email shortly with your course access details.');
+        });
+
+        // Add animation to cards on load
+        window.addEventListener('load', function() {
+            const cards = document.querySelectorAll('.feature-card, .curriculum-item, .pricing-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    card.style.transition = 'all 0.6s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+    </script>
+</body>
+</html>
